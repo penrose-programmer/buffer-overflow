@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dt2fmo4xb5lux"]
+
+[ext_resource type="Script" uid="uid://bew2fern6q5cv" path="res://game/options_menu.gd" id="1_j8lmc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4y5hf"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hfu78"]
+font_size = 64
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j8lmc"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0f1t"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="OptionsMenu" type="CanvasLayer" unique_id=836248574 node_paths=PackedStringArray("menu_button_container", "resume_button", "options_button", "exit_button", "exit_confirmation", "no_exit_button", "yes_exit_button")]
+layer = 50
+script = ExtResource("1_j8lmc")
+menu_button_container = NodePath("VBoxContainer/VBoxContainer")
+resume_button = NodePath("VBoxContainer/VBoxContainer/ResumeButton")
+options_button = NodePath("VBoxContainer/VBoxContainer/OptionsButton")
+exit_button = NodePath("VBoxContainer/VBoxContainer/ExitButton")
+exit_confirmation = NodePath("ExitConfirmation")
+no_exit_button = NodePath("ExitConfirmation/Panel/VBoxContainer/HBoxContainer/NoButton")
+yes_exit_button = NodePath("ExitConfirmation/Panel/VBoxContainer/HBoxContainer/YesButton")
+
+[node name="Panel" type="Panel" parent="." unique_id=797767912]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4y5hf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=474388706]
+offset_left = 706.0
+offset_right = 1214.0
+offset_bottom = 1080.0
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="PauseLabel" type="Label" parent="VBoxContainer" unique_id=1171058863]
+layout_mode = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_hfu78")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=905838925]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1351815851]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=998955484]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Options"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1007407448]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Exit"
+
+[node name="ExitConfirmation" type="CenterContainer" parent="." unique_id=1241826977]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tint" type="Panel" parent="ExitConfirmation" unique_id=253881592]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j8lmc")
+
+[node name="Panel" type="PanelContainer" parent="ExitConfirmation" unique_id=1884236784]
+custom_minimum_size = Vector2(320, 160)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0f1t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ExitConfirmation/Panel" unique_id=434031009]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Label" type="Label" parent="ExitConfirmation/Panel/VBoxContainer" unique_id=2015200713]
+layout_mode = 2
+text = "Are you sure you want to exit?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExitConfirmation/Panel/VBoxContainer" unique_id=251421986]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="NoButton" type="Button" parent="ExitConfirmation/Panel/VBoxContainer/HBoxContainer" unique_id=572371317]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "No"
+
+[node name="YesButton" type="Button" parent="ExitConfirmation/Panel/VBoxContainer/HBoxContainer" unique_id=1824109382]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "Yes"

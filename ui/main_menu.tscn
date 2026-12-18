@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cpmnn0r3vmo5f"]
+
+[ext_resource type="Script" uid="uid://v2c6smviiwh8" path="res://ui/main_menu.gd" id="1_t7e0r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_t7e0r"]
+font_size = 96
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dkrt"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t7e0r"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="MainMenu" type="Control" unique_id=1292706335 node_paths=PackedStringArray("menu_button_container", "new_game_button", "continue_button", "options_button", "credits_button", "quit_button", "quit_confirmation", "no_quit_button", "yes_quit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t7e0r")
+menu_button_container = NodePath("CenterContainer/VBoxContainer/VBoxContainer")
+new_game_button = NodePath("CenterContainer/VBoxContainer/VBoxContainer/NewGameButton")
+continue_button = NodePath("CenterContainer/VBoxContainer/VBoxContainer/ContinueButton")
+options_button = NodePath("CenterContainer/VBoxContainer/VBoxContainer/OptionsButton")
+credits_button = NodePath("CenterContainer/VBoxContainer/VBoxContainer/CreditsButton")
+quit_button = NodePath("CenterContainer/VBoxContainer/VBoxContainer/QuitButton")
+quit_confirmation = NodePath("QuitConfirmation")
+no_quit_button = NodePath("QuitConfirmation/Panel/VBoxContainer/HBoxContainer/NoButton")
+yes_quit_button = NodePath("QuitConfirmation/Panel/VBoxContainer/HBoxContainer/YesButton")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1284581185]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2009764980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1918890186]
+layout_mode = 2
+theme_override_constants/separation = 96
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=307797375]
+layout_mode = 2
+text = "Game Title"
+label_settings = SubResource("LabelSettings_t7e0r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=2127585734]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1405950535]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "New Game"
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=741079716]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+disabled = true
+text = "Continue"
+
+[node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=115849956]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Options"
+
+[node name="CreditsButton" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=954713888]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1556131207]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="QuitConfirmation" type="CenterContainer" parent="." unique_id=154393642]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tint" type="Panel" parent="QuitConfirmation" unique_id=1149302520]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0dkrt")
+
+[node name="Panel" type="PanelContainer" parent="QuitConfirmation" unique_id=101700863]
+custom_minimum_size = Vector2(320, 160)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t7e0r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuitConfirmation/Panel" unique_id=1028952307]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Label" type="Label" parent="QuitConfirmation/Panel/VBoxContainer" unique_id=744382028]
+layout_mode = 2
+text = "Are you sure you want to quit?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="QuitConfirmation/Panel/VBoxContainer" unique_id=388841030]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="NoButton" type="Button" parent="QuitConfirmation/Panel/VBoxContainer/HBoxContainer" unique_id=605973868]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "No"
+
+[node name="YesButton" type="Button" parent="QuitConfirmation/Panel/VBoxContainer/HBoxContainer" unique_id=290974183]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "Yes"

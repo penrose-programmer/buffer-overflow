@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ckrgglbnmmyx6"]
+
+[ext_resource type="Texture2D" uid="uid://bpo3owhu1tlop" path="res://assets/penrose_studios.png" id="1_2vjkq"]
+[ext_resource type="Script" uid="uid://bshhxuju534jl" path="res://ui/boot.gd" id="1_rhxtb"]
+
+[node name="boot" type="Control" unique_id=785837628 node_paths=PackedStringArray("studio_texture")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_rhxtb")
+studio_texture = NodePath("StudioTexture")
+
+[node name="StudioTexture" type="TextureRect" parent="." unique_id=1070015891]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_2vjkq")
+expand_mode = 3
+stretch_mode = 5

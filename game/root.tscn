@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://djdr28541xkbr"]
+
+[ext_resource type="PackedScene" uid="uid://bjhjkst4kr2oy" path="res://game/player.tscn" id="1_s6er8"]
+[ext_resource type="Script" uid="uid://cjluenwgsjmrq" path="res://game/player.gd" id="2_hfu78"]
+[ext_resource type="PackedScene" uid="uid://dt2fmo4xb5lux" path="res://game/options_menu.tscn" id="3_5xjvc"]
+
+[sub_resource type="Gradient" id="Gradient_hfu78"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5xjvc"]
+gradient = SubResource("Gradient_hfu78")
+width = 16
+height = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_s6er8"]
+font_size = 40
+
+[node name="Root" type="Node2D" unique_id=256327290]
+
+[node name="World" type="Node2D" parent="." unique_id=413680917]
+
+[node name="Player" parent="World" unique_id=607205841 instance=ExtResource("1_s6er8")]
+script = ExtResource("2_hfu78")
+
+[node name="Reference" type="Sprite2D" parent="World" unique_id=640769275]
+z_index = -10
+position = Vector2(512, 0)
+texture = SubResource("GradientTexture2D_5xjvc")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=290018004]
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1003751436]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="TestLabel" type="Label" parent="HUD/MarginContainer" unique_id=2024539739]
+layout_mode = 2
+text = "Hello, World!"
+label_settings = SubResource("LabelSettings_s6er8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsMenu" parent="." unique_id=836248574 instance=ExtResource("3_5xjvc")]
