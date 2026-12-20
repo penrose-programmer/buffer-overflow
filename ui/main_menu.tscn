@@ -56,7 +56,7 @@ theme_override_constants/separation = 96
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=307797375]
 layout_mode = 2
-text = "Game Title"
+text = "Buffer Overflow"
 label_settings = SubResource("LabelSettings_t7e0r")
 horizontal_alignment = 1
 vertical_alignment = 1

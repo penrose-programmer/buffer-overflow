@@ -1,0 +1,14 @@
+[gd_resource type="TileSet" format=3 uid="uid://csq5mrpamllrk"]
+
+[ext_resource type="Texture2D" uid="uid://bt5s2agdq4dox" path="res://assets/game/prototype/square.png" id="1_sblqp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sblqp"]
+texture = ExtResource("1_sblqp")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[resource]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_sblqp")
