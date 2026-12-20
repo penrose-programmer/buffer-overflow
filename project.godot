@@ -36,6 +36,10 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/itch_uploader/plugin.cfg")
+
 [input]
 
 move_left={
@@ -327,6 +331,10 @@ pause={
 "script": null
 )]
 }
+
+[itch_uploader]
+
+itch_page_url="https://penrose-programmer.itch.io/buffer-overflow"
 
 [layer_names]
 
