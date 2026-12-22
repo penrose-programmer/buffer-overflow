@@ -1,0 +1,18 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://bjslp4d8sf1ma"]
+
+[sub_resource type="Curve" id="Curve_galne"]
+_data = [Vector2(0.7477065, 1), 0.0, -3.9636374, 0, 1, Vector2(1, 0), -3.9636374, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_i3xj3"]
+curve = SubResource("Curve_galne")
+
+[resource]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 90.0
+initial_velocity_min = 500.0
+initial_velocity_max = 700.0
+gravity = Vector3(0, 392, 0)
+scale_min = 0.19999999
+scale_curve = SubResource("CurveTexture_i3xj3")

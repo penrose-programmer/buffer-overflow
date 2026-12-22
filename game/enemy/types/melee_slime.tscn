@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cbu28p27d67nc"]
+
+[ext_resource type="Script" uid="uid://de4gpna4k6ppa" path="res://game/enemy/enemy.gd" id="1_c4h5i"]
+[ext_resource type="Script" uid="uid://du43lu8gu708h" path="res://game/knockback/knockback_config.gd" id="2_0tb8j"]
+[ext_resource type="Script" uid="uid://b5gsdmjevctou" path="res://game/enemy/types/melee_slime.gd" id="3_oxo40"]
+[ext_resource type="Shader" uid="uid://cl2g3md753ty2" path="res://assets/flash.gdshader" id="4_1pqo5"]
+[ext_resource type="Texture2D" uid="uid://csny0rt521h6c" path="res://assets/game/slime/slime.png" id="5_qfpi7"]
+
+[sub_resource type="Resource" id="Resource_lqe2k"]
+script = ExtResource("2_0tb8j")
+metadata/_custom_type_script = "uid://du43lu8gu708h"
+
+[sub_resource type="Resource" id="Resource_uigoi"]
+script = ExtResource("3_oxo40")
+knockback_config = SubResource("Resource_lqe2k")
+metadata/_custom_type_script = "uid://b5gsdmjevctou"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yospj"]
+resource_local_to_scene = true
+shader = ExtResource("4_1pqo5")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/brighten = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4oog"]
+radius = 64.0
+
+[sub_resource type="Animation" id="Animation_yospj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlimeSprite:material:shader_parameter/flash_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0fifv"]
+resource_name = "hit_flash"
+length = 0.33333668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlimeSprite:material:shader_parameter/flash_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.26666668, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8rqhx"]
+_data = {
+&"RESET": SubResource("Animation_yospj"),
+&"hit_flash": SubResource("Animation_0fifv")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nfvuo"]
+radius = 4096.0
+
+[node name="MeleeSlime" type="CharacterBody2D" unique_id=950633619 node_paths=PackedStringArray("trigger", "anim")]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_c4h5i")
+behaviour = SubResource("Resource_uigoi")
+trigger = NodePath("TriggerArea")
+anim = NodePath("AnimationPlayer")
+
+[node name="SlimeSprite" type="Sprite2D" parent="." unique_id=1954843287]
+material = SubResource("ShaderMaterial_yospj")
+texture = ExtResource("5_qfpi7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773890944]
+shape = SubResource("CircleShape2D_s4oog")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1393852906]
+libraries/ = SubResource("AnimationLibrary_8rqhx")
+
+[node name="TriggerArea" type="Area2D" parent="." unique_id=1687612027]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=1350207610]
+visible = false
+shape = SubResource("CircleShape2D_nfvuo")

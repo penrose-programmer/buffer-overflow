@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b8nibk3lsluxy"]
+
+[ext_resource type="Texture2D" uid="uid://bt5s2agdq4dox" path="res://assets/game/prototype/square.png" id="1_8hh36"]
+[ext_resource type="Script" uid="uid://drgub8vabnie4" path="res://game/rooms/room_gate.gd" id="1_37uxu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2d81q"]
+size = Vector2(1536, 256)
+
+[node name="Gate" type="StaticBody2D" unique_id=2032214720 node_paths=PackedStringArray("sprite", "collider")]
+script = ExtResource("1_37uxu")
+sprite = NodePath("Sprite2D")
+collider = NodePath("CollisionShape2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=611661690]
+modulate = Color(0.26, 0.26, 0.26, 1)
+scale = Vector2(12, 2)
+texture = ExtResource("1_8hh36")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=220140543]
+shape = SubResource("RectangleShape2D_2d81q")
+disabled = true

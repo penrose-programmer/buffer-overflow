@@ -27,6 +27,7 @@ SettingsManager="*uid://dxtd7uoaas61t"
 SceneManager="*uid://cbma5owqu0wxg"
 AudioManager="*uid://co8s507yym0rj"
 SaveManager="*uid://dro7rol3ebkr7"
+EventBus="*uid://bhl38lt5djv3g"
 
 [display]
 

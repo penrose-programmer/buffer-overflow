@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://co16v8yo6swh3"]
+
+[ext_resource type="Script" uid="uid://dostymdqeo0g5" path="res://game/rooms/room_exit.gd" id="1_0vfm7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpulw"]
+resource_local_to_scene = true
+
+[node name="RoomExit" type="Area2D" unique_id=1647063471]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_0vfm7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=423388489]
+shape = SubResource("RectangleShape2D_tpulw")

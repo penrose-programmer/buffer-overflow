@@ -55,43 +55,35 @@ func _reset_fade_state() -> void:
 	fade_rect.set_mouse_filter(Control.MOUSE_FILTER_IGNORE)
 	_is_transitioning = false
 
-# Transitions the fade_rect to a specified target alpha
-func _fade_to(alpha: float) -> void:
-	_tween = create_tween()
-	_tween.tween_property(fade_rect, "color:a", alpha, FADE_TIME)
-	_tween.set_ignore_time_scale(true)
-	await _tween.finished
+## Runs `swap` while the screen is black.
+func transition(swap: Callable, fade_time: float = FADE_TIME, hold_time: float = HOLD_TIME) -> void:
+	if not _start_transition():
+		return
 
-## Swaps and transitions between scenes
+	await _fade_to(1.0, fade_time)
+	await swap.call()
+	await get_tree().create_timer(hold_time, true, false, true).timeout
+	await _fade_to(0.0, fade_time)
+
+	_reset_fade_state()
+	transition_finished.emit()
+
 func go_to(scene_name: String) -> void:
-	# If the scene parameter is undefined
 	if not SCENES.has(scene_name):
 		push_error(scene_name + " does not exist in SCENES")
 		return
-	
-	# Starts the transition and checks if transitioning
-	if not _start_transition():
-		return
-	
-	# Fades to black
-	await _fade_to(1.0)
-	
-	get_tree().set_pause(false)
-	
-	# Change the root node to the specified scene
-	var err: Error = get_tree().change_scene_to_file(SCENES[scene_name])
-	if err != OK:
-		push_error("Could not load '%s': %s" % [SCENES[scene_name], error_string(err)])
-		await _fade_to(0.0)
-		_reset_fade_state()
-		return
-	
-	# Pause between both fades for a specified gap
-	await get_tree().create_timer(HOLD_TIME, true, false, true).timeout
-	await get_tree().process_frame
-	
-	# Fades to transparent
-	await _fade_to(0.0)
-	_reset_fade_state()
-	
-	transition_finished.emit()
+
+	await transition(func() -> void:
+		get_tree().set_pause(false)
+		var err: Error = get_tree().change_scene_to_file(SCENES[scene_name])
+		if err != OK:
+			push_error("Could not load '%s': %s" % [SCENES[scene_name], error_string(err)])
+		await get_tree().process_frame  # scene change is deferred
+	)
+
+# Transitions the fade_rect to a specified target alpha
+func _fade_to(alpha: float, time: float = FADE_TIME) -> void:
+	_tween = create_tween()
+	_tween.set_ignore_time_scale(true)
+	_tween.tween_property(fade_rect, "color:a", alpha, time)
+	await _tween.finished

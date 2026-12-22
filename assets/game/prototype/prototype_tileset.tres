@@ -5,8 +5,12 @@
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sblqp"]
 texture = ExtResource("1_sblqp")
 texture_region_size = Vector2i(128, 128)
+0:0/next_alternative_id = 2
 0:0/0 = 0
+0:0/0/modulate = Color(0.14117648, 0.003921569, 0.25882354, 1)
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:0/1 = 1
+0:0/1/modulate = Color(0.08139999, 0.0029999972, 0.15, 1)
 
 [resource]
 tile_size = Vector2i(128, 128)
