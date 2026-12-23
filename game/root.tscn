@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://djdr28541xkbr"]
 
 [ext_resource type="PackedScene" uid="uid://bjhjkst4kr2oy" path="res://game/player/player.tscn" id="1_s6er8"]
+[ext_resource type="Script" uid="uid://csnrjlcq0dpsr" path="res://ui/hud.gd" id="2_uthcv"]
 [ext_resource type="PackedScene" uid="uid://dt2fmo4xb5lux" path="res://ui/options_menu.tscn" id="3_5xjvc"]
+[ext_resource type="PackedScene" uid="uid://bftba2dupk87k" path="res://ui/death_screen.tscn" id="5_hxk17"]
 [ext_resource type="Texture2D" uid="uid://dlgxbpghnci51" path="res://assets/ui/player_healthbar/player_healthbar_under.png" id="5_uthcv"]
 [ext_resource type="Script" uid="uid://b5rd1k72hl84p" path="res://game/room_manager.gd" id="6_hxk17"]
 [ext_resource type="Texture2D" uid="uid://00kok6pvnoqy" path="res://assets/ui/player_healthbar/player_healthbar_progress.png" id="6_tefdf"]
@@ -12,7 +14,9 @@
 
 [node name="Player" parent="World" unique_id=607205841 instance=ExtResource("1_s6er8")]
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=290018004]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=290018004 node_paths=PackedStringArray("health_bar")]
+script = ExtResource("2_uthcv")
+health_bar = NodePath("MarginContainer/HBoxContainer/HealthBar")
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1003751436]
 anchors_preset = 15
@@ -37,6 +41,8 @@ texture_progress_offset = Vector2(71.5, 48.5)
 
 [node name="OptionsMenu" parent="." unique_id=836248574 instance=ExtResource("3_5xjvc")]
 visible = false
+
+[node name="DeathScreen" parent="." unique_id=1565039367 instance=ExtResource("5_hxk17")]
 
 [node name="RoomManager" type="Node" parent="." unique_id=135462620 node_paths=PackedStringArray("room_container")]
 script = ExtResource("6_hxk17")

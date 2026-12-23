@@ -5,7 +5,7 @@ extends Area2D
 @export var hit_shape: CollisionShape2D
 
 @export var damage: int = 1
-@export var force: float = 3000.0
+@export var attack_force: float = 3200.0
 var knockback: Knockback
 
 func attack() -> void:
@@ -22,4 +22,4 @@ func attack() -> void:
 		already_hit.append(body)
 		
 		if "damageable" in body and body.damageable:
-			body.damageable.damage(HitInfo.new(self, damage, force))
+			body.damageable.damage(HitInfo.new(self, body, damage, attack_force))

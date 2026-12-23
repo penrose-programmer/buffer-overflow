@@ -2,11 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cjluenwgsjmrq" path="res://game/player/player.gd" id="1_5fytw"]
 [ext_resource type="Shader" uid="uid://cl2g3md753ty2" path="res://assets/flash.gdshader" id="2_4ste8"]
+[ext_resource type="Script" uid="uid://du43lu8gu708h" path="res://game/knockback/knockback_config.gd" id="2_anr75"]
 [ext_resource type="Texture2D" uid="uid://d3k4y1u7p2d0q" path="res://assets/game/player/player.png" id="3_anr75"]
 [ext_resource type="Script" uid="uid://b0ucvuojhqnq3" path="res://game/weapons/melee_weapon.gd" id="4_5fytw"]
 [ext_resource type="Texture2D" uid="uid://b1rxddlytr3bf" path="res://assets/game/player/player_slash.png" id="5_5ghna"]
 
+[sub_resource type="Resource" id="Resource_5fytw"]
+script = ExtResource("2_anr75")
+metadata/_custom_type_script = "uid://du43lu8gu708h"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p0vpi"]
+resource_local_to_scene = true
 shader = ExtResource("2_4ste8")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
@@ -45,6 +51,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerSprite:material:shader_parameter/flash_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_wkljg"]
 resource_name = "attack"
@@ -76,7 +94,19 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_d631c"]
 resource_name = "hit_flash"
-length = 0.16667000869251786
+length = 0.33333668405152855
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:material:shader_parameter/flash_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.26666668, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4fto2"]
 _data = {
@@ -89,6 +119,7 @@ _data = {
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_5fytw")
+knockback_config = SubResource("Resource_5fytw")
 collider = NodePath("CollisionShape2D")
 melee_weapon = NodePath("MeleeWeapon")
 anim = NodePath("AnimationPlayer")
